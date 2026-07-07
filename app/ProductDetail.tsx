@@ -44,6 +44,7 @@ interface Product {
 
 export default function ProductDetail({ product, onClose }: Props) {
   const [activeImage, setActiveImage] = useState(product.images[0]);
+  const [message,setMessage] = useState("");
   const dispatch = useDispatch();
   const cart = useSelector((state:any)=>state.cart.items)
   console.log(cart);
@@ -64,6 +65,7 @@ export default function ProductDetail({ product, onClose }: Props) {
       className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm overflow-y-auto"
       onClick={onClose}
     >
+      {message && <div className="absolute left-1/2 top-1 -translate-x-1/2 bg-green-600 rounded-md p-1">{message}</div>}
          <div className="min-h-screen flex items-start justify-center py-10 px-4 overflow-scroll">
       <div
         className="bg-white dark:bg-zinc-900 w-[95%] max-w-6xl rounded-xl p-6 relative shadow-2xl max-h-[90vh] overflow-y-auto"
@@ -155,9 +157,16 @@ export default function ProductDetail({ product, onClose }: Props) {
               <p>Status: {product.availabilityStatus}</p>
             </div>
 
-            <button onClick={()=>dispatch(addToCart(product))} className="mt-6 bg-black text-white px-6 py-3 rounded-md hover:opacity-80 transition w-full cursor-pointer">
-              Add to Cart
-            </button>
+           <button
+  onClick={() => {
+    dispatch(addToCart(product));
+    setMessage("✅ Added to cart");
+    setTimeout(() => setMessage(""), 900);
+  }}
+  className="mt-6 bg-black text-white px-6 py-3 rounded-md hover:opacity-80 transition w-full cursor-pointer"
+>
+  Add to Cart
+</button>
           </div>
         </div>
 
